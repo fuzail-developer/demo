@@ -116,6 +116,21 @@
   .reveal:nth-child(3) { transition-delay: 0.22s; }
   .menu-btn { display: flex; }
   @media (max-width: 500px) { .palette-toggle .toggle-label { display: none; } .palette-toggle { padding: 4px 8px; } }
+  @media (max-width: 900px) {
+    #nebula-canvas,
+    #smoke-canvas {
+      display: none;
+    }
+    #hero {
+      background:
+        radial-gradient(ellipse at 30% 25%, rgba(200,134,10,0.18), transparent 45%),
+        radial-gradient(ellipse at 70% 70%, rgba(80,60,30,0.16), transparent 48%),
+        linear-gradient(180deg, #060805 0%, #040504 100%);
+    }
+    .hero-content {
+      animation: none;
+    }
+  }
 </style>
 </head>
 <body>
@@ -158,4 +173,4 @@
 (function(){function drawProductArt(canvasId,seed){const canvas=document.getElementById(canvasId);if(!canvas)return;const ctx=canvas.getContext('2d');const dpr=Math.min(window.devicePixelRatio||1,2);let W=canvas.offsetWidth,H=canvas.offsetHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(1,0,0,1,0,0);ctx.scale(dpr,dpr);const isAlt=document.body.classList.contains('alt-palette');const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,isAlt?'#100030':'#0D1A0A');bg.addColorStop(1,isAlt?'#020018':'#070C05');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);const hue=seed===1?[200,110,15]:[220,140,20];const hueAlt=seed===1?[100,30,220]:[0,180,255];const col=isAlt?hueAlt:hue;const cx=W*(seed===1?0.5:0.48),cy=H*0.42;const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,W*0.55);glow.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},0.28)`);glow.addColorStop(0.5,`rgba(${col[0]},${col[1]},${col[2]},0.10)`);glow.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(cx,cy);if(seed===1){ctx.fillStyle=`rgba(${col[0]*0.6|0},${col[1]*0.6|0},${col[2]*0.6|0},0.55)`;ctx.beginPath();const bW=W*0.18,bH=H*0.55;ctx.moveTo(-bW*0.5,bH*0.5);ctx.bezierCurveTo(-bW*0.7,bH*0.5,-bW*0.8,bH*0.1,-bW*0.6,-bH*0.1);ctx.bezierCurveTo(-bW*0.4,-bH*0.35,-bW*0.25,-bH*0.45,-bW*0.1,-bH*0.5);ctx.lineTo(bW*0.1,-bH*0.5);ctx.bezierCurveTo(bW*0.25,-bH*0.45,bW*0.4,-bH*0.35,bW*0.6,-bH*0.1);ctx.bezierCurveTo(bW*0.8,bH*0.1,bW*0.7,bH*0.5,bW*0.5,bH*0.5);ctx.closePath();ctx.fill();ctx.strokeStyle=`rgba(${col[0]},${col[1]},${col[2]},0.6)`;ctx.lineWidth=1.5;ctx.shadowColor=`rgba(${col[0]},${col[1]},${col[2]},0.8)`;ctx.shadowBlur=12;ctx.stroke();}else{const r=W*0.17;ctx.fillStyle=`rgba(${col[0]*0.5|0},${col[1]*0.5|0},${col[2]*0.5|0},0.5)`;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();const innerGlow=ctx.createRadialGradient(0,0,0,0,0,r);innerGlow.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},0.4)`);innerGlow.addColorStop(0.6,`rgba(${col[0]},${col[1]},${col[2]},0.15)`);innerGlow.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);ctx.fillStyle=innerGlow;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=`rgba(${col[0]},${col[1]},${col[2]},0.45)`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(0,-H*0.4);ctx.stroke();ctx.strokeStyle=`rgba(${col[0]},${col[1]},${col[2]},0.6)`;ctx.lineWidth=1.5;ctx.shadowColor=`rgba(${col[0]},${col[1]},${col[2]},0.9)`;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();}ctx.restore();for(let i=0;i<55;i++){const sx=Math.random()*W,sy=Math.random()*H,sr=Math.random()*1.4+0.3,sa=Math.random()*0.7+0.15;ctx.fillStyle=`rgba(${col[0]},${col[1]+30},${col[2]+30},${sa})`;ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);ctx.fill();}}function drawAll(){drawProductArt('productCanvas1',1);drawProductArt('productCanvas2',2);}window.addEventListener('load',drawAll);document.getElementById('paletteToggle').addEventListener('click',()=>{requestAnimationFrame(drawAll);});window.addEventListener('resize',drawAll);})();
 </script>
 </body>
-</html>
+</html> 
